@@ -41,7 +41,6 @@ androidx-camera-compose = { group = "androidx.camera", name = "camera-compose", 
 # LiteRT
 litert = { group = "com.google.ai.edge.litert", name = "litert", version.ref = "litert" }
 litert-gpu = { group = "com.google.ai.edge.litert", name = "litert-gpu", version.ref = "litertSupport" }
-litert-support = { group = "com.google.ai.edge.litert", name = "litert-support", version.ref = "litertSupport" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

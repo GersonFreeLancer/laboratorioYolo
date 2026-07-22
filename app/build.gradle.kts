@@ -49,7 +49,7 @@ dependencies {
 // LiteRT: inferencia local
     implementation(libs.litert)
     implementation(libs.litert.gpu)
-    implementation(libs.litert.support)
+
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
