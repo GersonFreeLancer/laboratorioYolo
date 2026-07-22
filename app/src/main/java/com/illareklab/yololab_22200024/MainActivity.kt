@@ -15,11 +15,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.core.content.ContextCompat
+import com.illareklab.yololab_22200024.ui.CameraScreen
 import com.illareklab.yololab_22200024.ui.theme.Yololab_22200024Theme
 
 class MainActivity : ComponentActivity() {
 
-    private var cameraPermissionGranted by mutableStateOf(false)
+    private var cameraPermissionGranted
+            by mutableStateOf(false)
 
     private val requestPermissionLauncher =
         registerForActivityResult(
@@ -28,10 +30,13 @@ class MainActivity : ComponentActivity() {
             cameraPermissionGranted = granted
         }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(
+        savedInstanceState: Bundle?
+    ) {
         super.onCreate(savedInstanceState)
 
-        cameraPermissionGranted = hasCameraPermission()
+        cameraPermissionGranted =
+            hasCameraPermission()
 
         if (!cameraPermissionGranted) {
             requestPermissionLauncher.launch(
@@ -45,19 +50,14 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize()
                 ) {
                     if (cameraPermissionGranted) {
-                        Box(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Text(
-                                text = "Cámara autorizada"
-                            )
-                        }
+                        CameraScreen()
                     } else {
                         Box(
-                            modifier = Modifier.fillMaxSize()
+                            modifier =
+                                Modifier.fillMaxSize()
                         ) {
                             Text(
-                                text = "Se requiere permiso de cámara"
+                                "Se requiere permiso de cámara"
                             )
                         }
                     }
@@ -66,10 +66,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun hasCameraPermission(): Boolean {
-        return ContextCompat.checkSelfPermission(
+    private fun hasCameraPermission(): Boolean =
+        ContextCompat.checkSelfPermission(
             this,
             Manifest.permission.CAMERA
         ) == PackageManager.PERMISSION_GRANTED
-    }
 }
